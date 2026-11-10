@@ -1,0 +1,4184 @@
+{
+ "version": 1,
+ "source": "Kenney Furniture Kit + Kenney Mini Characters (CC0), rendered with a fixed 2:1 isometric orthographic camera",
+ "tile": {
+  "w": 128,
+  "h": 64,
+  "baseW": 64,
+  "baseH": 32,
+  "resolution": 2,
+  "note": "Art is 2x. Diamond tile 128x64 px in the atlas (64x32 logical). Draw at scale 0.5 for 64x32 logical tiles, or 1.0 on a 2x canvas.",
+  "toScreen": "screenX = (gx - gy) * 64, screenY = (gx + gy) * 32   (atlas px; the TOP corner of tile gx,gy)"
+ },
+ "anchor": {
+  "convention": "Every frame pivot (= Phaser origin, set automatically from the atlas \"pivot\") is the floor point of the footprint origin: the TOP corner of the footprint diamond, i.e. world point (gx, gy) of the footprint's min corner. Place a sprite at toScreen(gx, gy) of its footprint's min tile.",
+  "pixels": "ax/ay below are the anchor pixel inside the untrimmed source frame (atlas frames are trimmed; Phaser restores sourceSize).",
+  "depth": "Floors first, then back walls, then objects. For objects use depth = (gx + w/2) + (gy + h/2) (footprint centre); characters use (x + 0.5) + (y + 0.5) of their fractional tile. Multi-tile pieces (sofa, tables, beds) can mis-sort against a character standing right on their back edge; keep walk paths one tile clear or split the depth test (A is behind B if A.maxX <= B.minX or A.maxY <= B.minY)."
+ },
+ "directions": {
+  "SW": "faces +gy (screen down-left)",
+  "SE": "faces +gx (screen down-right)",
+  "NE": "faces -gy (screen up-right)",
+  "NW": "faces -gx (screen up-left)",
+  "furniture": "Furniture direction = the way its front faces (for desks: the way the seated user faces; the user's seat tile is the tile BEHIND the desk, i.e. desk tile minus the facing vector). SE/NW variants swap the footprint w/h."
+ },
+ "atlases": {
+  "iso-tiles": [
+   "iso-tiles"
+  ],
+  "iso-furniture": [
+   "iso-furniture"
+  ],
+  "iso-char-fa": [
+   "iso-char-fa"
+  ],
+  "iso-char-fb": [
+   "iso-char-fb"
+  ],
+  "iso-char-fc": [
+   "iso-char-fc"
+  ],
+  "iso-char-fd": [
+   "iso-char-fd"
+  ],
+  "iso-char-fe": [
+   "iso-char-fe"
+  ],
+  "iso-char-ff": [
+   "iso-char-ff"
+  ],
+  "iso-char-ma": [
+   "iso-char-ma"
+  ],
+  "iso-char-mb": [
+   "iso-char-mb"
+  ],
+  "iso-char-mc": [
+   "iso-char-mc"
+  ],
+  "iso-char-md": [
+   "iso-char-md"
+  ],
+  "iso-char-me": [
+   "iso-char-me"
+  ],
+  "iso-char-mf": [
+   "iso-char-mf"
+  ]
+ },
+ "floors": {
+  "floor_wood": {
+   "atlas": "iso-tiles",
+   "frame": "floor_wood",
+   "footprint": [
+    1,
+    1
+   ],
+   "ax": 64,
+   "ay": 0
+  },
+  "floor_wood_dark": {
+   "atlas": "iso-tiles",
+   "frame": "floor_wood_dark",
+   "footprint": [
+    1,
+    1
+   ],
+   "ax": 64,
+   "ay": 0
+  },
+  "floor_wood_light": {
+   "atlas": "iso-tiles",
+   "frame": "floor_wood_light",
+   "footprint": [
+    1,
+    1
+   ],
+   "ax": 64,
+   "ay": 0
+  },
+  "carpet_eng": {
+   "atlas": "iso-tiles",
+   "frame": "carpet_eng",
+   "footprint": [
+    1,
+    1
+   ],
+   "ax": 64,
+   "ay": 0
+  },
+  "carpet_sales": {
+   "atlas": "iso-tiles",
+   "frame": "carpet_sales",
+   "footprint": [
+    1,
+    1
+   ],
+   "ax": 64,
+   "ay": 0
+  },
+  "carpet_support": {
+   "atlas": "iso-tiles",
+   "frame": "carpet_support",
+   "footprint": [
+    1,
+    1
+   ],
+   "ax": 64,
+   "ay": 0
+  },
+  "carpet_meeting": {
+   "atlas": "iso-tiles",
+   "frame": "carpet_meeting",
+   "footprint": [
+    1,
+    1
+   ],
+   "ax": 64,
+   "ay": 0
+  },
+  "carpet_ceo": {
+   "atlas": "iso-tiles",
+   "frame": "carpet_ceo",
+   "footprint": [
+    1,
+    1
+   ],
+   "ax": 64,
+   "ay": 0
+  },
+  "carpet_bedroom": {
+   "atlas": "iso-tiles",
+   "frame": "carpet_bedroom",
+   "footprint": [
+    1,
+    1
+   ],
+   "ax": 64,
+   "ay": 0
+  },
+  "carpet_grey": {
+   "atlas": "iso-tiles",
+   "frame": "carpet_grey",
+   "footprint": [
+    1,
+    1
+   ],
+   "ax": 64,
+   "ay": 0
+  },
+  "floor_kitchen": {
+   "atlas": "iso-tiles",
+   "frame": "floor_kitchen",
+   "footprint": [
+    1,
+    1
+   ],
+   "ax": 64,
+   "ay": 0
+  },
+  "floor_server": {
+   "atlas": "iso-tiles",
+   "frame": "floor_server",
+   "footprint": [
+    1,
+    1
+   ],
+   "ax": 64,
+   "ay": 0
+  },
+  "floor_concrete": {
+   "atlas": "iso-tiles",
+   "frame": "floor_concrete",
+   "footprint": [
+    1,
+    1
+   ],
+   "ax": 64,
+   "ay": 0
+  },
+  "floor_reception": {
+   "atlas": "iso-tiles",
+   "frame": "floor_reception",
+   "footprint": [
+    1,
+    1
+   ],
+   "ax": 64,
+   "ay": 0
+  }
+ },
+ "walls": {
+  "wall_ne_full": {
+   "atlas": "iso-tiles",
+   "frame": "wall_ne_full",
+   "side": "ne",
+   "height": 1.6,
+   "ax": 67,
+   "ay": 159,
+   "edge": "tile edge from top corner to right corner (gy-min side)"
+  },
+  "wall_ne_window": {
+   "atlas": "iso-tiles",
+   "frame": "wall_ne_window",
+   "side": "ne",
+   "height": 1.6,
+   "ax": 67,
+   "ay": 160,
+   "edge": "tile edge from top corner to right corner (gy-min side)"
+  },
+  "wall_ne_door": {
+   "atlas": "iso-tiles",
+   "frame": "wall_ne_door",
+   "side": "ne",
+   "height": 1.6,
+   "ax": 67,
+   "ay": 160,
+   "edge": "tile edge from top corner to right corner (gy-min side)"
+  },
+  "wall_ne_low": {
+   "atlas": "iso-tiles",
+   "frame": "wall_ne_low",
+   "side": "ne",
+   "height": 0.34,
+   "ax": 67,
+   "ay": 38,
+   "edge": "tile edge from top corner to right corner (gy-min side)"
+  },
+  "wall_nw_full": {
+   "atlas": "iso-tiles",
+   "frame": "wall_nw_full",
+   "side": "nw",
+   "height": 1.6,
+   "ax": 71,
+   "ay": 159,
+   "edge": "tile edge from top corner to left corner (gx-min side)"
+  },
+  "wall_nw_window": {
+   "atlas": "iso-tiles",
+   "frame": "wall_nw_window",
+   "side": "nw",
+   "height": 1.6,
+   "ax": 73,
+   "ay": 160,
+   "edge": "tile edge from top corner to left corner (gx-min side)"
+  },
+  "wall_nw_door": {
+   "atlas": "iso-tiles",
+   "frame": "wall_nw_door",
+   "side": "nw",
+   "height": 1.6,
+   "ax": 73,
+   "ay": 160,
+   "edge": "tile edge from top corner to left corner (gx-min side)"
+  },
+  "wall_nw_low": {
+   "atlas": "iso-tiles",
+   "frame": "wall_nw_low",
+   "side": "nw",
+   "height": 0.34,
+   "ax": 71,
+   "ay": 38,
+   "edge": "tile edge from top corner to left corner (gx-min side)"
+  },
+  "wall_corner_full": {
+   "atlas": "iso-tiles",
+   "frame": "wall_corner_full",
+   "side": "corner",
+   "height": 1.6,
+   "ax": 9,
+   "ay": 163
+  },
+  "wall_corner_low": {
+   "atlas": "iso-tiles",
+   "frame": "wall_corner_low",
+   "side": "corner",
+   "height": 0.34,
+   "ax": 9,
+   "ay": 42
+  }
+ },
+ "furniture": {
+  "desk_monitor": {
+   "rooms": [
+    "eng",
+    "support"
+   ],
+   "note": "workstation: seat tile is the tile behind the desk (opposite the facing dir)",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "desk_monitor_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 115
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "desk_monitor_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 115
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "desk_monitor_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 115
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "desk_monitor_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 115
+    }
+   }
+  },
+  "desk_dual_monitor": {
+   "rooms": [
+    "eng",
+    "support"
+   ],
+   "note": "workstation",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "desk_dual_monitor_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 109
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "desk_dual_monitor_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 109
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "desk_dual_monitor_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 109
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "desk_dual_monitor_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 109
+    }
+   }
+  },
+  "desk_laptop": {
+   "rooms": [
+    "sales"
+   ],
+   "note": "workstation with desk phone",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "desk_laptop_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 98
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "desk_laptop_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 98
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "desk_laptop_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 98
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "desk_laptop_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 98
+    }
+   }
+  },
+  "desk_laptop_plain": {
+   "rooms": [
+    "ceo",
+    "bedroom"
+   ],
+   "note": "workstation",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "desk_laptop_plain_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 110
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "desk_laptop_plain_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 110
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "desk_laptop_plain_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 110
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "desk_laptop_plain_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 110
+    }
+   }
+  },
+  "desk_corner": {
+   "rooms": [
+    "ceo"
+   ],
+   "note": "L-shaped founder desk",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "desk_corner_SW",
+     "footprint": [
+      2,
+      2
+     ],
+     "ax": 131,
+     "ay": 113
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "desk_corner_SE",
+     "footprint": [
+      2,
+      2
+     ],
+     "ax": 131,
+     "ay": 113
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "desk_corner_NE",
+     "footprint": [
+      2,
+      2
+     ],
+     "ax": 131,
+     "ay": 113
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "desk_corner_NW",
+     "footprint": [
+      2,
+      2
+     ],
+     "ax": 131,
+     "ay": 113
+    }
+   }
+  },
+  "chair_office": {
+   "rooms": [
+    "eng",
+    "sales",
+    "support",
+    "ceo",
+    "bedroom"
+   ],
+   "note": "seat",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "chair_office_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 114
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "chair_office_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 114
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "chair_office_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 114
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "chair_office_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 114
+    }
+   }
+  },
+  "chair_meeting": {
+   "rooms": [
+    "meeting"
+   ],
+   "note": "seat",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "chair_meeting_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 87
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "chair_meeting_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 87
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "chair_meeting_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 87
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "chair_meeting_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 87
+    }
+   }
+  },
+  "chair_wood": {
+   "rooms": [
+    "kitchen",
+    "garage"
+   ],
+   "note": "seat",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "chair_wood_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 89
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "chair_wood_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 89
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "chair_wood_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 89
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "chair_wood_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 89
+    }
+   }
+  },
+  "meeting_table": {
+   "rooms": [
+    "meeting"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "meeting_table_SW",
+     "footprint": [
+      2,
+      1
+     ],
+     "ax": 67,
+     "ay": 86
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "meeting_table_SE",
+     "footprint": [
+      1,
+      2
+     ],
+     "ax": 131,
+     "ay": 86
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "meeting_table_NE",
+     "footprint": [
+      2,
+      1
+     ],
+     "ax": 67,
+     "ay": 86
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "meeting_table_NW",
+     "footprint": [
+      1,
+      2
+     ],
+     "ax": 131,
+     "ay": 86
+    }
+   }
+  },
+  "tv_stand": {
+   "rooms": [
+    "meeting"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "tv_stand_SW",
+     "footprint": [
+      2,
+      1
+     ],
+     "ax": 67,
+     "ay": 136
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "tv_stand_SE",
+     "footprint": [
+      1,
+      2
+     ],
+     "ax": 131,
+     "ay": 136
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "tv_stand_NE",
+     "footprint": [
+      2,
+      1
+     ],
+     "ax": 67,
+     "ay": 136
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "tv_stand_NW",
+     "footprint": [
+      1,
+      2
+     ],
+     "ax": 131,
+     "ay": 136
+    }
+   }
+  },
+  "whiteboard": {
+   "rooms": [
+    "meeting",
+    "eng"
+   ],
+   "note": "built from boxes (no whiteboard in kit)",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "whiteboard_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 74,
+     "ay": 119
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "whiteboard_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 74,
+     "ay": 119
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "whiteboard_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 74,
+     "ay": 119
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "whiteboard_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 74,
+     "ay": 119
+    }
+   }
+  },
+  "kitchen_counter": {
+   "rooms": [
+    "kitchen"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_counter_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 86
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_counter_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 86
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_counter_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 86
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_counter_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 86
+    }
+   }
+  },
+  "kitchen_sink": {
+   "rooms": [
+    "kitchen"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_sink_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 93
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_sink_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 93
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_sink_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 93
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_sink_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 93
+    }
+   }
+  },
+  "kitchen_coffee": {
+   "rooms": [
+    "kitchen"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_coffee_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 121
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_coffee_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 121
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_coffee_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 121
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_coffee_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 121
+    }
+   }
+  },
+  "kitchen_microwave": {
+   "rooms": [
+    "kitchen"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_microwave_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 115
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_microwave_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 115
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_microwave_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 115
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_microwave_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 115
+    }
+   }
+  },
+  "kitchen_stove": {
+   "rooms": [
+    "kitchen"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_stove_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 86
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_stove_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 86
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_stove_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 86
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "kitchen_stove_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 86
+    }
+   }
+  },
+  "fridge": {
+   "rooms": [
+    "kitchen"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "fridge_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 171
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "fridge_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 171
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "fridge_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 171
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "fridge_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 171
+    }
+   }
+  },
+  "water_cooler": {
+   "rooms": [
+    "kitchen",
+    "office"
+   ],
+   "note": "built from boxes/cylinders (not in kit)",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "water_cooler_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 123
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "water_cooler_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 123
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "water_cooler_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 123
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "water_cooler_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 123
+    }
+   }
+  },
+  "bar_table": {
+   "rooms": [
+    "kitchen"
+   ],
+   "note": "",
+   "dirs": {
+    "any": {
+     "atlas": "iso-furniture",
+     "frame": "bar_table",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 103
+    }
+   }
+  },
+  "stool_bar": {
+   "rooms": [
+    "kitchen"
+   ],
+   "note": "",
+   "dirs": {
+    "any": {
+     "atlas": "iso-furniture",
+     "frame": "stool_bar",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 83
+    }
+   }
+  },
+  "sofa": {
+   "rooms": [
+    "lounge",
+    "reception",
+    "kitchen"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "sofa_SW",
+     "footprint": [
+      2,
+      1
+     ],
+     "ax": 67,
+     "ay": 87
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "sofa_SE",
+     "footprint": [
+      1,
+      2
+     ],
+     "ax": 131,
+     "ay": 87
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "sofa_NE",
+     "footprint": [
+      2,
+      1
+     ],
+     "ax": 67,
+     "ay": 87
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "sofa_NW",
+     "footprint": [
+      1,
+      2
+     ],
+     "ax": 131,
+     "ay": 87
+    }
+   }
+  },
+  "sofa_corner": {
+   "rooms": [
+    "lounge"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "sofa_corner_SW",
+     "footprint": [
+      2,
+      2
+     ],
+     "ax": 131,
+     "ay": 87
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "sofa_corner_SE",
+     "footprint": [
+      2,
+      2
+     ],
+     "ax": 131,
+     "ay": 87
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "sofa_corner_NE",
+     "footprint": [
+      2,
+      2
+     ],
+     "ax": 131,
+     "ay": 87
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "sofa_corner_NW",
+     "footprint": [
+      2,
+      2
+     ],
+     "ax": 131,
+     "ay": 87
+    }
+   }
+  },
+  "armchair": {
+   "rooms": [
+    "lounge",
+    "reception",
+    "ceo"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "armchair_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 87
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "armchair_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 87
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "armchair_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 87
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "armchair_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 87
+    }
+   }
+  },
+  "coffee_table": {
+   "rooms": [
+    "lounge",
+    "reception"
+   ],
+   "note": "",
+   "dirs": {
+    "any": {
+     "atlas": "iso-furniture",
+     "frame": "coffee_table",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 58
+    }
+   }
+  },
+  "rug": {
+   "rooms": [
+    "lounge",
+    "ceo",
+    "bedroom"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "rug_SW",
+     "footprint": [
+      3,
+      2
+     ],
+     "ax": 131,
+     "ay": 6
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "rug_SE",
+     "footprint": [
+      2,
+      3
+     ],
+     "ax": 195,
+     "ay": 6
+    }
+   }
+  },
+  "rug_round": {
+   "rooms": [
+    "lounge",
+    "meeting"
+   ],
+   "note": "",
+   "dirs": {
+    "any": {
+     "atlas": "iso-furniture",
+     "frame": "rug_round",
+     "footprint": [
+      2,
+      2
+     ],
+     "ax": 131,
+     "ay": 6
+    }
+   }
+  },
+  "doormat": {
+   "rooms": [
+    "reception"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "doormat_SW",
+     "footprint": [
+      2,
+      1
+     ],
+     "ax": 67,
+     "ay": 6
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "doormat_SE",
+     "footprint": [
+      1,
+      2
+     ],
+     "ax": 131,
+     "ay": 6
+    }
+   }
+  },
+  "server_rack": {
+   "rooms": [
+    "server"
+   ],
+   "note": "built from boxes (no server rack in kit)",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "server_rack_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 163
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "server_rack_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 163
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "server_rack_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 163
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "server_rack_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 163
+    }
+   }
+  },
+  "reception_desk": {
+   "rooms": [
+    "reception"
+   ],
+   "note": "3 kitchenBar units + top; receptionist sits on -z side",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "reception_desk_SW",
+     "footprint": [
+      3,
+      1
+     ],
+     "ax": 67,
+     "ay": 110
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "reception_desk_SE",
+     "footprint": [
+      1,
+      3
+     ],
+     "ax": 195,
+     "ay": 110
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "reception_desk_NE",
+     "footprint": [
+      3,
+      1
+     ],
+     "ax": 67,
+     "ay": 110
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "reception_desk_NW",
+     "footprint": [
+      1,
+      3
+     ],
+     "ax": 195,
+     "ay": 110
+    }
+   }
+  },
+  "bed_single": {
+   "rooms": [
+    "bedroom"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "bed_single_SW",
+     "footprint": [
+      2,
+      1
+     ],
+     "ax": 67,
+     "ay": 72
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "bed_single_SE",
+     "footprint": [
+      1,
+      2
+     ],
+     "ax": 131,
+     "ay": 72
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "bed_single_NE",
+     "footprint": [
+      2,
+      1
+     ],
+     "ax": 67,
+     "ay": 72
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "bed_single_NW",
+     "footprint": [
+      1,
+      2
+     ],
+     "ax": 131,
+     "ay": 72
+    }
+   }
+  },
+  "bed_double": {
+   "rooms": [
+    "bedroom"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "bed_double_SW",
+     "footprint": [
+      2,
+      2
+     ],
+     "ax": 131,
+     "ay": 72
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "bed_double_SE",
+     "footprint": [
+      2,
+      2
+     ],
+     "ax": 131,
+     "ay": 72
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "bed_double_NE",
+     "footprint": [
+      2,
+      2
+     ],
+     "ax": 131,
+     "ay": 72
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "bed_double_NW",
+     "footprint": [
+      2,
+      2
+     ],
+     "ax": 131,
+     "ay": 72
+    }
+   }
+  },
+  "nightstand": {
+   "rooms": [
+    "bedroom"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "nightstand_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 122
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "nightstand_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 122
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "nightstand_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 122
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "nightstand_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 122
+    }
+   }
+  },
+  "wardrobe": {
+   "rooms": [
+    "bedroom"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "wardrobe_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 159
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "wardrobe_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 159
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "wardrobe_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 159
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "wardrobe_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 159
+    }
+   }
+  },
+  "lamp_floor": {
+   "rooms": [
+    "bedroom",
+    "lounge"
+   ],
+   "note": "",
+   "dirs": {
+    "any": {
+     "atlas": "iso-furniture",
+     "frame": "lamp_floor",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 136
+    }
+   }
+  },
+  "workbench": {
+   "rooms": [
+    "garage"
+   ],
+   "note": "table + built toolbox + props (no workbench in kit)",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "workbench_SW",
+     "footprint": [
+      2,
+      1
+     ],
+     "ax": 67,
+     "ay": 101
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "workbench_SE",
+     "footprint": [
+      1,
+      2
+     ],
+     "ax": 131,
+     "ay": 101
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "workbench_NE",
+     "footprint": [
+      2,
+      1
+     ],
+     "ax": 67,
+     "ay": 101
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "workbench_NW",
+     "footprint": [
+      1,
+      2
+     ],
+     "ax": 131,
+     "ay": 101
+    }
+   }
+  },
+  "boxes_stack": {
+   "rooms": [
+    "garage"
+   ],
+   "note": "",
+   "dirs": {
+    "any": {
+     "atlas": "iso-furniture",
+     "frame": "boxes_stack",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 109
+    }
+   }
+  },
+  "box_open": {
+   "rooms": [
+    "garage"
+   ],
+   "note": "",
+   "dirs": {
+    "any": {
+     "atlas": "iso-furniture",
+     "frame": "box_open",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 63
+    }
+   }
+  },
+  "shelves": {
+   "rooms": [
+    "garage"
+   ],
+   "note": "bookcaseOpen + boxes",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "shelves_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 164
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "shelves_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 164
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "shelves_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 164
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "shelves_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 164
+    }
+   }
+  },
+  "bookshelf": {
+   "rooms": [
+    "office",
+    "ceo",
+    "meeting"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "bookshelf_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 148
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "bookshelf_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 148
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "bookshelf_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 148
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "bookshelf_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 148
+    }
+   }
+  },
+  "bookcase_open": {
+   "rooms": [
+    "office",
+    "bedroom"
+   ],
+   "note": "",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "bookcase_open_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 164
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "bookcase_open_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 164
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "bookcase_open_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 164
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "bookcase_open_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 164
+    }
+   }
+  },
+  "plant_large": {
+   "rooms": [
+    "any"
+   ],
+   "note": "",
+   "dirs": {
+    "any": {
+     "atlas": "iso-furniture",
+     "frame": "plant_large",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 123
+    }
+   }
+  },
+  "plant_medium": {
+   "rooms": [
+    "any"
+   ],
+   "note": "",
+   "dirs": {
+    "any": {
+     "atlas": "iso-furniture",
+     "frame": "plant_medium",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 88
+    }
+   }
+  },
+  "plant_table": {
+   "rooms": [
+    "any"
+   ],
+   "note": "",
+   "dirs": {
+    "any": {
+     "atlas": "iso-furniture",
+     "frame": "plant_table",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 107
+    }
+   }
+  },
+  "trashcan": {
+   "rooms": [
+    "any"
+   ],
+   "note": "",
+   "dirs": {
+    "any": {
+     "atlas": "iso-furniture",
+     "frame": "trashcan",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 65
+    }
+   }
+  },
+  "printer": {
+   "rooms": [
+    "office",
+    "sales",
+    "support"
+   ],
+   "note": "built from boxes (no printer in kit)",
+   "dirs": {
+    "SW": {
+     "atlas": "iso-furniture",
+     "frame": "printer_SW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 89
+    },
+    "SE": {
+     "atlas": "iso-furniture",
+     "frame": "printer_SE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 89
+    },
+    "NE": {
+     "atlas": "iso-furniture",
+     "frame": "printer_NE",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 89
+    },
+    "NW": {
+     "atlas": "iso-furniture",
+     "frame": "printer_NW",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 89
+    }
+   }
+  },
+  "coat_rack": {
+   "rooms": [
+    "reception"
+   ],
+   "note": "",
+   "dirs": {
+    "any": {
+     "atlas": "iso-furniture",
+     "frame": "coat_rack",
+     "footprint": [
+      1,
+      1
+     ],
+     "ax": 67,
+     "ay": 129
+    }
+   }
+  }
+ },
+ "characters": {
+  "fa": {
+   "atlas": "iso-char-fa",
+   "model": "character-female-a",
+   "frameSize": [
+    261,
+    268
+   ],
+   "ax": 100,
+   "ay": 170,
+   "animations": {
+    "idle": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fa_idle_SW_0",
+       "char_fa_idle_SW_1",
+       "char_fa_idle_SW_2",
+       "char_fa_idle_SW_3"
+      ],
+      "SE": [
+       "char_fa_idle_SE_0",
+       "char_fa_idle_SE_1",
+       "char_fa_idle_SE_2",
+       "char_fa_idle_SE_3"
+      ],
+      "NE": [
+       "char_fa_idle_NE_0",
+       "char_fa_idle_NE_1",
+       "char_fa_idle_NE_2",
+       "char_fa_idle_NE_3"
+      ],
+      "NW": [
+       "char_fa_idle_NW_0",
+       "char_fa_idle_NW_1",
+       "char_fa_idle_NW_2",
+       "char_fa_idle_NW_3"
+      ]
+     }
+    },
+    "walk": {
+     "fps": 10,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fa_walk_SW_0",
+       "char_fa_walk_SW_1",
+       "char_fa_walk_SW_2",
+       "char_fa_walk_SW_3",
+       "char_fa_walk_SW_4",
+       "char_fa_walk_SW_5",
+       "char_fa_walk_SW_6",
+       "char_fa_walk_SW_7"
+      ],
+      "SE": [
+       "char_fa_walk_SE_0",
+       "char_fa_walk_SE_1",
+       "char_fa_walk_SE_2",
+       "char_fa_walk_SE_3",
+       "char_fa_walk_SE_4",
+       "char_fa_walk_SE_5",
+       "char_fa_walk_SE_6",
+       "char_fa_walk_SE_7"
+      ],
+      "NE": [
+       "char_fa_walk_NE_0",
+       "char_fa_walk_NE_1",
+       "char_fa_walk_NE_2",
+       "char_fa_walk_NE_3",
+       "char_fa_walk_NE_4",
+       "char_fa_walk_NE_5",
+       "char_fa_walk_NE_6",
+       "char_fa_walk_NE_7"
+      ],
+      "NW": [
+       "char_fa_walk_NW_0",
+       "char_fa_walk_NW_1",
+       "char_fa_walk_NW_2",
+       "char_fa_walk_NW_3",
+       "char_fa_walk_NW_4",
+       "char_fa_walk_NW_5",
+       "char_fa_walk_NW_6",
+       "char_fa_walk_NW_7"
+      ]
+     }
+    },
+    "sit_idle": {
+     "fps": 2,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fa_sit_idle_SW_0",
+       "char_fa_sit_idle_SW_1"
+      ],
+      "SE": [
+       "char_fa_sit_idle_SE_0",
+       "char_fa_sit_idle_SE_1"
+      ],
+      "NE": [
+       "char_fa_sit_idle_NE_0",
+       "char_fa_sit_idle_NE_1"
+      ],
+      "NW": [
+       "char_fa_sit_idle_NW_0",
+       "char_fa_sit_idle_NW_1"
+      ]
+     }
+    },
+    "sit_type": {
+     "fps": 8,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fa_sit_type_SW_0",
+       "char_fa_sit_type_SW_1",
+       "char_fa_sit_type_SW_2",
+       "char_fa_sit_type_SW_3"
+      ],
+      "SE": [
+       "char_fa_sit_type_SE_0",
+       "char_fa_sit_type_SE_1",
+       "char_fa_sit_type_SE_2",
+       "char_fa_sit_type_SE_3"
+      ],
+      "NE": [
+       "char_fa_sit_type_NE_0",
+       "char_fa_sit_type_NE_1",
+       "char_fa_sit_type_NE_2",
+       "char_fa_sit_type_NE_3"
+      ],
+      "NW": [
+       "char_fa_sit_type_NW_0",
+       "char_fa_sit_type_NW_1",
+       "char_fa_sit_type_NW_2",
+       "char_fa_sit_type_NW_3"
+      ]
+     }
+    },
+    "sit_phone": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fa_sit_phone_SW_0",
+       "char_fa_sit_phone_SW_1",
+       "char_fa_sit_phone_SW_2",
+       "char_fa_sit_phone_SW_3"
+      ],
+      "SE": [
+       "char_fa_sit_phone_SE_0",
+       "char_fa_sit_phone_SE_1",
+       "char_fa_sit_phone_SE_2",
+       "char_fa_sit_phone_SE_3"
+      ],
+      "NE": [
+       "char_fa_sit_phone_NE_0",
+       "char_fa_sit_phone_NE_1",
+       "char_fa_sit_phone_NE_2",
+       "char_fa_sit_phone_NE_3"
+      ],
+      "NW": [
+       "char_fa_sit_phone_NW_0",
+       "char_fa_sit_phone_NW_1",
+       "char_fa_sit_phone_NW_2",
+       "char_fa_sit_phone_NW_3"
+      ]
+     }
+    }
+   }
+  },
+  "fb": {
+   "atlas": "iso-char-fb",
+   "model": "character-female-b",
+   "frameSize": [
+    261,
+    268
+   ],
+   "ax": 100,
+   "ay": 170,
+   "animations": {
+    "idle": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fb_idle_SW_0",
+       "char_fb_idle_SW_1",
+       "char_fb_idle_SW_2",
+       "char_fb_idle_SW_3"
+      ],
+      "SE": [
+       "char_fb_idle_SE_0",
+       "char_fb_idle_SE_1",
+       "char_fb_idle_SE_2",
+       "char_fb_idle_SE_3"
+      ],
+      "NE": [
+       "char_fb_idle_NE_0",
+       "char_fb_idle_NE_1",
+       "char_fb_idle_NE_2",
+       "char_fb_idle_NE_3"
+      ],
+      "NW": [
+       "char_fb_idle_NW_0",
+       "char_fb_idle_NW_1",
+       "char_fb_idle_NW_2",
+       "char_fb_idle_NW_3"
+      ]
+     }
+    },
+    "walk": {
+     "fps": 10,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fb_walk_SW_0",
+       "char_fb_walk_SW_1",
+       "char_fb_walk_SW_2",
+       "char_fb_walk_SW_3",
+       "char_fb_walk_SW_4",
+       "char_fb_walk_SW_5",
+       "char_fb_walk_SW_6",
+       "char_fb_walk_SW_7"
+      ],
+      "SE": [
+       "char_fb_walk_SE_0",
+       "char_fb_walk_SE_1",
+       "char_fb_walk_SE_2",
+       "char_fb_walk_SE_3",
+       "char_fb_walk_SE_4",
+       "char_fb_walk_SE_5",
+       "char_fb_walk_SE_6",
+       "char_fb_walk_SE_7"
+      ],
+      "NE": [
+       "char_fb_walk_NE_0",
+       "char_fb_walk_NE_1",
+       "char_fb_walk_NE_2",
+       "char_fb_walk_NE_3",
+       "char_fb_walk_NE_4",
+       "char_fb_walk_NE_5",
+       "char_fb_walk_NE_6",
+       "char_fb_walk_NE_7"
+      ],
+      "NW": [
+       "char_fb_walk_NW_0",
+       "char_fb_walk_NW_1",
+       "char_fb_walk_NW_2",
+       "char_fb_walk_NW_3",
+       "char_fb_walk_NW_4",
+       "char_fb_walk_NW_5",
+       "char_fb_walk_NW_6",
+       "char_fb_walk_NW_7"
+      ]
+     }
+    },
+    "sit_idle": {
+     "fps": 2,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fb_sit_idle_SW_0",
+       "char_fb_sit_idle_SW_1"
+      ],
+      "SE": [
+       "char_fb_sit_idle_SE_0",
+       "char_fb_sit_idle_SE_1"
+      ],
+      "NE": [
+       "char_fb_sit_idle_NE_0",
+       "char_fb_sit_idle_NE_1"
+      ],
+      "NW": [
+       "char_fb_sit_idle_NW_0",
+       "char_fb_sit_idle_NW_1"
+      ]
+     }
+    },
+    "sit_type": {
+     "fps": 8,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fb_sit_type_SW_0",
+       "char_fb_sit_type_SW_1",
+       "char_fb_sit_type_SW_2",
+       "char_fb_sit_type_SW_3"
+      ],
+      "SE": [
+       "char_fb_sit_type_SE_0",
+       "char_fb_sit_type_SE_1",
+       "char_fb_sit_type_SE_2",
+       "char_fb_sit_type_SE_3"
+      ],
+      "NE": [
+       "char_fb_sit_type_NE_0",
+       "char_fb_sit_type_NE_1",
+       "char_fb_sit_type_NE_2",
+       "char_fb_sit_type_NE_3"
+      ],
+      "NW": [
+       "char_fb_sit_type_NW_0",
+       "char_fb_sit_type_NW_1",
+       "char_fb_sit_type_NW_2",
+       "char_fb_sit_type_NW_3"
+      ]
+     }
+    },
+    "sit_phone": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fb_sit_phone_SW_0",
+       "char_fb_sit_phone_SW_1",
+       "char_fb_sit_phone_SW_2",
+       "char_fb_sit_phone_SW_3"
+      ],
+      "SE": [
+       "char_fb_sit_phone_SE_0",
+       "char_fb_sit_phone_SE_1",
+       "char_fb_sit_phone_SE_2",
+       "char_fb_sit_phone_SE_3"
+      ],
+      "NE": [
+       "char_fb_sit_phone_NE_0",
+       "char_fb_sit_phone_NE_1",
+       "char_fb_sit_phone_NE_2",
+       "char_fb_sit_phone_NE_3"
+      ],
+      "NW": [
+       "char_fb_sit_phone_NW_0",
+       "char_fb_sit_phone_NW_1",
+       "char_fb_sit_phone_NW_2",
+       "char_fb_sit_phone_NW_3"
+      ]
+     }
+    }
+   }
+  },
+  "fc": {
+   "atlas": "iso-char-fc",
+   "model": "character-female-c",
+   "frameSize": [
+    261,
+    268
+   ],
+   "ax": 100,
+   "ay": 170,
+   "animations": {
+    "idle": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fc_idle_SW_0",
+       "char_fc_idle_SW_1",
+       "char_fc_idle_SW_2",
+       "char_fc_idle_SW_3"
+      ],
+      "SE": [
+       "char_fc_idle_SE_0",
+       "char_fc_idle_SE_1",
+       "char_fc_idle_SE_2",
+       "char_fc_idle_SE_3"
+      ],
+      "NE": [
+       "char_fc_idle_NE_0",
+       "char_fc_idle_NE_1",
+       "char_fc_idle_NE_2",
+       "char_fc_idle_NE_3"
+      ],
+      "NW": [
+       "char_fc_idle_NW_0",
+       "char_fc_idle_NW_1",
+       "char_fc_idle_NW_2",
+       "char_fc_idle_NW_3"
+      ]
+     }
+    },
+    "walk": {
+     "fps": 10,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fc_walk_SW_0",
+       "char_fc_walk_SW_1",
+       "char_fc_walk_SW_2",
+       "char_fc_walk_SW_3",
+       "char_fc_walk_SW_4",
+       "char_fc_walk_SW_5",
+       "char_fc_walk_SW_6",
+       "char_fc_walk_SW_7"
+      ],
+      "SE": [
+       "char_fc_walk_SE_0",
+       "char_fc_walk_SE_1",
+       "char_fc_walk_SE_2",
+       "char_fc_walk_SE_3",
+       "char_fc_walk_SE_4",
+       "char_fc_walk_SE_5",
+       "char_fc_walk_SE_6",
+       "char_fc_walk_SE_7"
+      ],
+      "NE": [
+       "char_fc_walk_NE_0",
+       "char_fc_walk_NE_1",
+       "char_fc_walk_NE_2",
+       "char_fc_walk_NE_3",
+       "char_fc_walk_NE_4",
+       "char_fc_walk_NE_5",
+       "char_fc_walk_NE_6",
+       "char_fc_walk_NE_7"
+      ],
+      "NW": [
+       "char_fc_walk_NW_0",
+       "char_fc_walk_NW_1",
+       "char_fc_walk_NW_2",
+       "char_fc_walk_NW_3",
+       "char_fc_walk_NW_4",
+       "char_fc_walk_NW_5",
+       "char_fc_walk_NW_6",
+       "char_fc_walk_NW_7"
+      ]
+     }
+    },
+    "sit_idle": {
+     "fps": 2,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fc_sit_idle_SW_0",
+       "char_fc_sit_idle_SW_1"
+      ],
+      "SE": [
+       "char_fc_sit_idle_SE_0",
+       "char_fc_sit_idle_SE_1"
+      ],
+      "NE": [
+       "char_fc_sit_idle_NE_0",
+       "char_fc_sit_idle_NE_1"
+      ],
+      "NW": [
+       "char_fc_sit_idle_NW_0",
+       "char_fc_sit_idle_NW_1"
+      ]
+     }
+    },
+    "sit_type": {
+     "fps": 8,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fc_sit_type_SW_0",
+       "char_fc_sit_type_SW_1",
+       "char_fc_sit_type_SW_2",
+       "char_fc_sit_type_SW_3"
+      ],
+      "SE": [
+       "char_fc_sit_type_SE_0",
+       "char_fc_sit_type_SE_1",
+       "char_fc_sit_type_SE_2",
+       "char_fc_sit_type_SE_3"
+      ],
+      "NE": [
+       "char_fc_sit_type_NE_0",
+       "char_fc_sit_type_NE_1",
+       "char_fc_sit_type_NE_2",
+       "char_fc_sit_type_NE_3"
+      ],
+      "NW": [
+       "char_fc_sit_type_NW_0",
+       "char_fc_sit_type_NW_1",
+       "char_fc_sit_type_NW_2",
+       "char_fc_sit_type_NW_3"
+      ]
+     }
+    },
+    "sit_phone": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fc_sit_phone_SW_0",
+       "char_fc_sit_phone_SW_1",
+       "char_fc_sit_phone_SW_2",
+       "char_fc_sit_phone_SW_3"
+      ],
+      "SE": [
+       "char_fc_sit_phone_SE_0",
+       "char_fc_sit_phone_SE_1",
+       "char_fc_sit_phone_SE_2",
+       "char_fc_sit_phone_SE_3"
+      ],
+      "NE": [
+       "char_fc_sit_phone_NE_0",
+       "char_fc_sit_phone_NE_1",
+       "char_fc_sit_phone_NE_2",
+       "char_fc_sit_phone_NE_3"
+      ],
+      "NW": [
+       "char_fc_sit_phone_NW_0",
+       "char_fc_sit_phone_NW_1",
+       "char_fc_sit_phone_NW_2",
+       "char_fc_sit_phone_NW_3"
+      ]
+     }
+    }
+   }
+  },
+  "fd": {
+   "atlas": "iso-char-fd",
+   "model": "character-female-d",
+   "frameSize": [
+    261,
+    268
+   ],
+   "ax": 100,
+   "ay": 170,
+   "animations": {
+    "idle": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fd_idle_SW_0",
+       "char_fd_idle_SW_1",
+       "char_fd_idle_SW_2",
+       "char_fd_idle_SW_3"
+      ],
+      "SE": [
+       "char_fd_idle_SE_0",
+       "char_fd_idle_SE_1",
+       "char_fd_idle_SE_2",
+       "char_fd_idle_SE_3"
+      ],
+      "NE": [
+       "char_fd_idle_NE_0",
+       "char_fd_idle_NE_1",
+       "char_fd_idle_NE_2",
+       "char_fd_idle_NE_3"
+      ],
+      "NW": [
+       "char_fd_idle_NW_0",
+       "char_fd_idle_NW_1",
+       "char_fd_idle_NW_2",
+       "char_fd_idle_NW_3"
+      ]
+     }
+    },
+    "walk": {
+     "fps": 10,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fd_walk_SW_0",
+       "char_fd_walk_SW_1",
+       "char_fd_walk_SW_2",
+       "char_fd_walk_SW_3",
+       "char_fd_walk_SW_4",
+       "char_fd_walk_SW_5",
+       "char_fd_walk_SW_6",
+       "char_fd_walk_SW_7"
+      ],
+      "SE": [
+       "char_fd_walk_SE_0",
+       "char_fd_walk_SE_1",
+       "char_fd_walk_SE_2",
+       "char_fd_walk_SE_3",
+       "char_fd_walk_SE_4",
+       "char_fd_walk_SE_5",
+       "char_fd_walk_SE_6",
+       "char_fd_walk_SE_7"
+      ],
+      "NE": [
+       "char_fd_walk_NE_0",
+       "char_fd_walk_NE_1",
+       "char_fd_walk_NE_2",
+       "char_fd_walk_NE_3",
+       "char_fd_walk_NE_4",
+       "char_fd_walk_NE_5",
+       "char_fd_walk_NE_6",
+       "char_fd_walk_NE_7"
+      ],
+      "NW": [
+       "char_fd_walk_NW_0",
+       "char_fd_walk_NW_1",
+       "char_fd_walk_NW_2",
+       "char_fd_walk_NW_3",
+       "char_fd_walk_NW_4",
+       "char_fd_walk_NW_5",
+       "char_fd_walk_NW_6",
+       "char_fd_walk_NW_7"
+      ]
+     }
+    },
+    "sit_idle": {
+     "fps": 2,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fd_sit_idle_SW_0",
+       "char_fd_sit_idle_SW_1"
+      ],
+      "SE": [
+       "char_fd_sit_idle_SE_0",
+       "char_fd_sit_idle_SE_1"
+      ],
+      "NE": [
+       "char_fd_sit_idle_NE_0",
+       "char_fd_sit_idle_NE_1"
+      ],
+      "NW": [
+       "char_fd_sit_idle_NW_0",
+       "char_fd_sit_idle_NW_1"
+      ]
+     }
+    },
+    "sit_type": {
+     "fps": 8,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fd_sit_type_SW_0",
+       "char_fd_sit_type_SW_1",
+       "char_fd_sit_type_SW_2",
+       "char_fd_sit_type_SW_3"
+      ],
+      "SE": [
+       "char_fd_sit_type_SE_0",
+       "char_fd_sit_type_SE_1",
+       "char_fd_sit_type_SE_2",
+       "char_fd_sit_type_SE_3"
+      ],
+      "NE": [
+       "char_fd_sit_type_NE_0",
+       "char_fd_sit_type_NE_1",
+       "char_fd_sit_type_NE_2",
+       "char_fd_sit_type_NE_3"
+      ],
+      "NW": [
+       "char_fd_sit_type_NW_0",
+       "char_fd_sit_type_NW_1",
+       "char_fd_sit_type_NW_2",
+       "char_fd_sit_type_NW_3"
+      ]
+     }
+    },
+    "sit_phone": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fd_sit_phone_SW_0",
+       "char_fd_sit_phone_SW_1",
+       "char_fd_sit_phone_SW_2",
+       "char_fd_sit_phone_SW_3"
+      ],
+      "SE": [
+       "char_fd_sit_phone_SE_0",
+       "char_fd_sit_phone_SE_1",
+       "char_fd_sit_phone_SE_2",
+       "char_fd_sit_phone_SE_3"
+      ],
+      "NE": [
+       "char_fd_sit_phone_NE_0",
+       "char_fd_sit_phone_NE_1",
+       "char_fd_sit_phone_NE_2",
+       "char_fd_sit_phone_NE_3"
+      ],
+      "NW": [
+       "char_fd_sit_phone_NW_0",
+       "char_fd_sit_phone_NW_1",
+       "char_fd_sit_phone_NW_2",
+       "char_fd_sit_phone_NW_3"
+      ]
+     }
+    }
+   }
+  },
+  "fe": {
+   "atlas": "iso-char-fe",
+   "model": "character-female-e",
+   "frameSize": [
+    261,
+    268
+   ],
+   "ax": 100,
+   "ay": 170,
+   "animations": {
+    "idle": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fe_idle_SW_0",
+       "char_fe_idle_SW_1",
+       "char_fe_idle_SW_2",
+       "char_fe_idle_SW_3"
+      ],
+      "SE": [
+       "char_fe_idle_SE_0",
+       "char_fe_idle_SE_1",
+       "char_fe_idle_SE_2",
+       "char_fe_idle_SE_3"
+      ],
+      "NE": [
+       "char_fe_idle_NE_0",
+       "char_fe_idle_NE_1",
+       "char_fe_idle_NE_2",
+       "char_fe_idle_NE_3"
+      ],
+      "NW": [
+       "char_fe_idle_NW_0",
+       "char_fe_idle_NW_1",
+       "char_fe_idle_NW_2",
+       "char_fe_idle_NW_3"
+      ]
+     }
+    },
+    "walk": {
+     "fps": 10,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fe_walk_SW_0",
+       "char_fe_walk_SW_1",
+       "char_fe_walk_SW_2",
+       "char_fe_walk_SW_3",
+       "char_fe_walk_SW_4",
+       "char_fe_walk_SW_5",
+       "char_fe_walk_SW_6",
+       "char_fe_walk_SW_7"
+      ],
+      "SE": [
+       "char_fe_walk_SE_0",
+       "char_fe_walk_SE_1",
+       "char_fe_walk_SE_2",
+       "char_fe_walk_SE_3",
+       "char_fe_walk_SE_4",
+       "char_fe_walk_SE_5",
+       "char_fe_walk_SE_6",
+       "char_fe_walk_SE_7"
+      ],
+      "NE": [
+       "char_fe_walk_NE_0",
+       "char_fe_walk_NE_1",
+       "char_fe_walk_NE_2",
+       "char_fe_walk_NE_3",
+       "char_fe_walk_NE_4",
+       "char_fe_walk_NE_5",
+       "char_fe_walk_NE_6",
+       "char_fe_walk_NE_7"
+      ],
+      "NW": [
+       "char_fe_walk_NW_0",
+       "char_fe_walk_NW_1",
+       "char_fe_walk_NW_2",
+       "char_fe_walk_NW_3",
+       "char_fe_walk_NW_4",
+       "char_fe_walk_NW_5",
+       "char_fe_walk_NW_6",
+       "char_fe_walk_NW_7"
+      ]
+     }
+    },
+    "sit_idle": {
+     "fps": 2,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fe_sit_idle_SW_0",
+       "char_fe_sit_idle_SW_1"
+      ],
+      "SE": [
+       "char_fe_sit_idle_SE_0",
+       "char_fe_sit_idle_SE_1"
+      ],
+      "NE": [
+       "char_fe_sit_idle_NE_0",
+       "char_fe_sit_idle_NE_1"
+      ],
+      "NW": [
+       "char_fe_sit_idle_NW_0",
+       "char_fe_sit_idle_NW_1"
+      ]
+     }
+    },
+    "sit_type": {
+     "fps": 8,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fe_sit_type_SW_0",
+       "char_fe_sit_type_SW_1",
+       "char_fe_sit_type_SW_2",
+       "char_fe_sit_type_SW_3"
+      ],
+      "SE": [
+       "char_fe_sit_type_SE_0",
+       "char_fe_sit_type_SE_1",
+       "char_fe_sit_type_SE_2",
+       "char_fe_sit_type_SE_3"
+      ],
+      "NE": [
+       "char_fe_sit_type_NE_0",
+       "char_fe_sit_type_NE_1",
+       "char_fe_sit_type_NE_2",
+       "char_fe_sit_type_NE_3"
+      ],
+      "NW": [
+       "char_fe_sit_type_NW_0",
+       "char_fe_sit_type_NW_1",
+       "char_fe_sit_type_NW_2",
+       "char_fe_sit_type_NW_3"
+      ]
+     }
+    },
+    "sit_phone": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_fe_sit_phone_SW_0",
+       "char_fe_sit_phone_SW_1",
+       "char_fe_sit_phone_SW_2",
+       "char_fe_sit_phone_SW_3"
+      ],
+      "SE": [
+       "char_fe_sit_phone_SE_0",
+       "char_fe_sit_phone_SE_1",
+       "char_fe_sit_phone_SE_2",
+       "char_fe_sit_phone_SE_3"
+      ],
+      "NE": [
+       "char_fe_sit_phone_NE_0",
+       "char_fe_sit_phone_NE_1",
+       "char_fe_sit_phone_NE_2",
+       "char_fe_sit_phone_NE_3"
+      ],
+      "NW": [
+       "char_fe_sit_phone_NW_0",
+       "char_fe_sit_phone_NW_1",
+       "char_fe_sit_phone_NW_2",
+       "char_fe_sit_phone_NW_3"
+      ]
+     }
+    }
+   }
+  },
+  "ff": {
+   "atlas": "iso-char-ff",
+   "model": "character-female-f",
+   "frameSize": [
+    261,
+    268
+   ],
+   "ax": 100,
+   "ay": 170,
+   "animations": {
+    "idle": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_ff_idle_SW_0",
+       "char_ff_idle_SW_1",
+       "char_ff_idle_SW_2",
+       "char_ff_idle_SW_3"
+      ],
+      "SE": [
+       "char_ff_idle_SE_0",
+       "char_ff_idle_SE_1",
+       "char_ff_idle_SE_2",
+       "char_ff_idle_SE_3"
+      ],
+      "NE": [
+       "char_ff_idle_NE_0",
+       "char_ff_idle_NE_1",
+       "char_ff_idle_NE_2",
+       "char_ff_idle_NE_3"
+      ],
+      "NW": [
+       "char_ff_idle_NW_0",
+       "char_ff_idle_NW_1",
+       "char_ff_idle_NW_2",
+       "char_ff_idle_NW_3"
+      ]
+     }
+    },
+    "walk": {
+     "fps": 10,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_ff_walk_SW_0",
+       "char_ff_walk_SW_1",
+       "char_ff_walk_SW_2",
+       "char_ff_walk_SW_3",
+       "char_ff_walk_SW_4",
+       "char_ff_walk_SW_5",
+       "char_ff_walk_SW_6",
+       "char_ff_walk_SW_7"
+      ],
+      "SE": [
+       "char_ff_walk_SE_0",
+       "char_ff_walk_SE_1",
+       "char_ff_walk_SE_2",
+       "char_ff_walk_SE_3",
+       "char_ff_walk_SE_4",
+       "char_ff_walk_SE_5",
+       "char_ff_walk_SE_6",
+       "char_ff_walk_SE_7"
+      ],
+      "NE": [
+       "char_ff_walk_NE_0",
+       "char_ff_walk_NE_1",
+       "char_ff_walk_NE_2",
+       "char_ff_walk_NE_3",
+       "char_ff_walk_NE_4",
+       "char_ff_walk_NE_5",
+       "char_ff_walk_NE_6",
+       "char_ff_walk_NE_7"
+      ],
+      "NW": [
+       "char_ff_walk_NW_0",
+       "char_ff_walk_NW_1",
+       "char_ff_walk_NW_2",
+       "char_ff_walk_NW_3",
+       "char_ff_walk_NW_4",
+       "char_ff_walk_NW_5",
+       "char_ff_walk_NW_6",
+       "char_ff_walk_NW_7"
+      ]
+     }
+    },
+    "sit_idle": {
+     "fps": 2,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_ff_sit_idle_SW_0",
+       "char_ff_sit_idle_SW_1"
+      ],
+      "SE": [
+       "char_ff_sit_idle_SE_0",
+       "char_ff_sit_idle_SE_1"
+      ],
+      "NE": [
+       "char_ff_sit_idle_NE_0",
+       "char_ff_sit_idle_NE_1"
+      ],
+      "NW": [
+       "char_ff_sit_idle_NW_0",
+       "char_ff_sit_idle_NW_1"
+      ]
+     }
+    },
+    "sit_type": {
+     "fps": 8,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_ff_sit_type_SW_0",
+       "char_ff_sit_type_SW_1",
+       "char_ff_sit_type_SW_2",
+       "char_ff_sit_type_SW_3"
+      ],
+      "SE": [
+       "char_ff_sit_type_SE_0",
+       "char_ff_sit_type_SE_1",
+       "char_ff_sit_type_SE_2",
+       "char_ff_sit_type_SE_3"
+      ],
+      "NE": [
+       "char_ff_sit_type_NE_0",
+       "char_ff_sit_type_NE_1",
+       "char_ff_sit_type_NE_2",
+       "char_ff_sit_type_NE_3"
+      ],
+      "NW": [
+       "char_ff_sit_type_NW_0",
+       "char_ff_sit_type_NW_1",
+       "char_ff_sit_type_NW_2",
+       "char_ff_sit_type_NW_3"
+      ]
+     }
+    },
+    "sit_phone": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_ff_sit_phone_SW_0",
+       "char_ff_sit_phone_SW_1",
+       "char_ff_sit_phone_SW_2",
+       "char_ff_sit_phone_SW_3"
+      ],
+      "SE": [
+       "char_ff_sit_phone_SE_0",
+       "char_ff_sit_phone_SE_1",
+       "char_ff_sit_phone_SE_2",
+       "char_ff_sit_phone_SE_3"
+      ],
+      "NE": [
+       "char_ff_sit_phone_NE_0",
+       "char_ff_sit_phone_NE_1",
+       "char_ff_sit_phone_NE_2",
+       "char_ff_sit_phone_NE_3"
+      ],
+      "NW": [
+       "char_ff_sit_phone_NW_0",
+       "char_ff_sit_phone_NW_1",
+       "char_ff_sit_phone_NW_2",
+       "char_ff_sit_phone_NW_3"
+      ]
+     }
+    }
+   }
+  },
+  "ma": {
+   "atlas": "iso-char-ma",
+   "model": "character-male-a",
+   "frameSize": [
+    261,
+    268
+   ],
+   "ax": 100,
+   "ay": 170,
+   "animations": {
+    "idle": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_ma_idle_SW_0",
+       "char_ma_idle_SW_1",
+       "char_ma_idle_SW_2",
+       "char_ma_idle_SW_3"
+      ],
+      "SE": [
+       "char_ma_idle_SE_0",
+       "char_ma_idle_SE_1",
+       "char_ma_idle_SE_2",
+       "char_ma_idle_SE_3"
+      ],
+      "NE": [
+       "char_ma_idle_NE_0",
+       "char_ma_idle_NE_1",
+       "char_ma_idle_NE_2",
+       "char_ma_idle_NE_3"
+      ],
+      "NW": [
+       "char_ma_idle_NW_0",
+       "char_ma_idle_NW_1",
+       "char_ma_idle_NW_2",
+       "char_ma_idle_NW_3"
+      ]
+     }
+    },
+    "walk": {
+     "fps": 10,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_ma_walk_SW_0",
+       "char_ma_walk_SW_1",
+       "char_ma_walk_SW_2",
+       "char_ma_walk_SW_3",
+       "char_ma_walk_SW_4",
+       "char_ma_walk_SW_5",
+       "char_ma_walk_SW_6",
+       "char_ma_walk_SW_7"
+      ],
+      "SE": [
+       "char_ma_walk_SE_0",
+       "char_ma_walk_SE_1",
+       "char_ma_walk_SE_2",
+       "char_ma_walk_SE_3",
+       "char_ma_walk_SE_4",
+       "char_ma_walk_SE_5",
+       "char_ma_walk_SE_6",
+       "char_ma_walk_SE_7"
+      ],
+      "NE": [
+       "char_ma_walk_NE_0",
+       "char_ma_walk_NE_1",
+       "char_ma_walk_NE_2",
+       "char_ma_walk_NE_3",
+       "char_ma_walk_NE_4",
+       "char_ma_walk_NE_5",
+       "char_ma_walk_NE_6",
+       "char_ma_walk_NE_7"
+      ],
+      "NW": [
+       "char_ma_walk_NW_0",
+       "char_ma_walk_NW_1",
+       "char_ma_walk_NW_2",
+       "char_ma_walk_NW_3",
+       "char_ma_walk_NW_4",
+       "char_ma_walk_NW_5",
+       "char_ma_walk_NW_6",
+       "char_ma_walk_NW_7"
+      ]
+     }
+    },
+    "sit_idle": {
+     "fps": 2,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_ma_sit_idle_SW_0",
+       "char_ma_sit_idle_SW_1"
+      ],
+      "SE": [
+       "char_ma_sit_idle_SE_0",
+       "char_ma_sit_idle_SE_1"
+      ],
+      "NE": [
+       "char_ma_sit_idle_NE_0",
+       "char_ma_sit_idle_NE_1"
+      ],
+      "NW": [
+       "char_ma_sit_idle_NW_0",
+       "char_ma_sit_idle_NW_1"
+      ]
+     }
+    },
+    "sit_type": {
+     "fps": 8,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_ma_sit_type_SW_0",
+       "char_ma_sit_type_SW_1",
+       "char_ma_sit_type_SW_2",
+       "char_ma_sit_type_SW_3"
+      ],
+      "SE": [
+       "char_ma_sit_type_SE_0",
+       "char_ma_sit_type_SE_1",
+       "char_ma_sit_type_SE_2",
+       "char_ma_sit_type_SE_3"
+      ],
+      "NE": [
+       "char_ma_sit_type_NE_0",
+       "char_ma_sit_type_NE_1",
+       "char_ma_sit_type_NE_2",
+       "char_ma_sit_type_NE_3"
+      ],
+      "NW": [
+       "char_ma_sit_type_NW_0",
+       "char_ma_sit_type_NW_1",
+       "char_ma_sit_type_NW_2",
+       "char_ma_sit_type_NW_3"
+      ]
+     }
+    },
+    "sit_phone": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_ma_sit_phone_SW_0",
+       "char_ma_sit_phone_SW_1",
+       "char_ma_sit_phone_SW_2",
+       "char_ma_sit_phone_SW_3"
+      ],
+      "SE": [
+       "char_ma_sit_phone_SE_0",
+       "char_ma_sit_phone_SE_1",
+       "char_ma_sit_phone_SE_2",
+       "char_ma_sit_phone_SE_3"
+      ],
+      "NE": [
+       "char_ma_sit_phone_NE_0",
+       "char_ma_sit_phone_NE_1",
+       "char_ma_sit_phone_NE_2",
+       "char_ma_sit_phone_NE_3"
+      ],
+      "NW": [
+       "char_ma_sit_phone_NW_0",
+       "char_ma_sit_phone_NW_1",
+       "char_ma_sit_phone_NW_2",
+       "char_ma_sit_phone_NW_3"
+      ]
+     }
+    }
+   }
+  },
+  "mb": {
+   "atlas": "iso-char-mb",
+   "model": "character-male-b",
+   "frameSize": [
+    261,
+    268
+   ],
+   "ax": 100,
+   "ay": 170,
+   "animations": {
+    "idle": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_mb_idle_SW_0",
+       "char_mb_idle_SW_1",
+       "char_mb_idle_SW_2",
+       "char_mb_idle_SW_3"
+      ],
+      "SE": [
+       "char_mb_idle_SE_0",
+       "char_mb_idle_SE_1",
+       "char_mb_idle_SE_2",
+       "char_mb_idle_SE_3"
+      ],
+      "NE": [
+       "char_mb_idle_NE_0",
+       "char_mb_idle_NE_1",
+       "char_mb_idle_NE_2",
+       "char_mb_idle_NE_3"
+      ],
+      "NW": [
+       "char_mb_idle_NW_0",
+       "char_mb_idle_NW_1",
+       "char_mb_idle_NW_2",
+       "char_mb_idle_NW_3"
+      ]
+     }
+    },
+    "walk": {
+     "fps": 10,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_mb_walk_SW_0",
+       "char_mb_walk_SW_1",
+       "char_mb_walk_SW_2",
+       "char_mb_walk_SW_3",
+       "char_mb_walk_SW_4",
+       "char_mb_walk_SW_5",
+       "char_mb_walk_SW_6",
+       "char_mb_walk_SW_7"
+      ],
+      "SE": [
+       "char_mb_walk_SE_0",
+       "char_mb_walk_SE_1",
+       "char_mb_walk_SE_2",
+       "char_mb_walk_SE_3",
+       "char_mb_walk_SE_4",
+       "char_mb_walk_SE_5",
+       "char_mb_walk_SE_6",
+       "char_mb_walk_SE_7"
+      ],
+      "NE": [
+       "char_mb_walk_NE_0",
+       "char_mb_walk_NE_1",
+       "char_mb_walk_NE_2",
+       "char_mb_walk_NE_3",
+       "char_mb_walk_NE_4",
+       "char_mb_walk_NE_5",
+       "char_mb_walk_NE_6",
+       "char_mb_walk_NE_7"
+      ],
+      "NW": [
+       "char_mb_walk_NW_0",
+       "char_mb_walk_NW_1",
+       "char_mb_walk_NW_2",
+       "char_mb_walk_NW_3",
+       "char_mb_walk_NW_4",
+       "char_mb_walk_NW_5",
+       "char_mb_walk_NW_6",
+       "char_mb_walk_NW_7"
+      ]
+     }
+    },
+    "sit_idle": {
+     "fps": 2,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_mb_sit_idle_SW_0",
+       "char_mb_sit_idle_SW_1"
+      ],
+      "SE": [
+       "char_mb_sit_idle_SE_0",
+       "char_mb_sit_idle_SE_1"
+      ],
+      "NE": [
+       "char_mb_sit_idle_NE_0",
+       "char_mb_sit_idle_NE_1"
+      ],
+      "NW": [
+       "char_mb_sit_idle_NW_0",
+       "char_mb_sit_idle_NW_1"
+      ]
+     }
+    },
+    "sit_type": {
+     "fps": 8,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_mb_sit_type_SW_0",
+       "char_mb_sit_type_SW_1",
+       "char_mb_sit_type_SW_2",
+       "char_mb_sit_type_SW_3"
+      ],
+      "SE": [
+       "char_mb_sit_type_SE_0",
+       "char_mb_sit_type_SE_1",
+       "char_mb_sit_type_SE_2",
+       "char_mb_sit_type_SE_3"
+      ],
+      "NE": [
+       "char_mb_sit_type_NE_0",
+       "char_mb_sit_type_NE_1",
+       "char_mb_sit_type_NE_2",
+       "char_mb_sit_type_NE_3"
+      ],
+      "NW": [
+       "char_mb_sit_type_NW_0",
+       "char_mb_sit_type_NW_1",
+       "char_mb_sit_type_NW_2",
+       "char_mb_sit_type_NW_3"
+      ]
+     }
+    },
+    "sit_phone": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_mb_sit_phone_SW_0",
+       "char_mb_sit_phone_SW_1",
+       "char_mb_sit_phone_SW_2",
+       "char_mb_sit_phone_SW_3"
+      ],
+      "SE": [
+       "char_mb_sit_phone_SE_0",
+       "char_mb_sit_phone_SE_1",
+       "char_mb_sit_phone_SE_2",
+       "char_mb_sit_phone_SE_3"
+      ],
+      "NE": [
+       "char_mb_sit_phone_NE_0",
+       "char_mb_sit_phone_NE_1",
+       "char_mb_sit_phone_NE_2",
+       "char_mb_sit_phone_NE_3"
+      ],
+      "NW": [
+       "char_mb_sit_phone_NW_0",
+       "char_mb_sit_phone_NW_1",
+       "char_mb_sit_phone_NW_2",
+       "char_mb_sit_phone_NW_3"
+      ]
+     }
+    }
+   }
+  },
+  "mc": {
+   "atlas": "iso-char-mc",
+   "model": "character-male-c",
+   "frameSize": [
+    261,
+    268
+   ],
+   "ax": 100,
+   "ay": 170,
+   "animations": {
+    "idle": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_mc_idle_SW_0",
+       "char_mc_idle_SW_1",
+       "char_mc_idle_SW_2",
+       "char_mc_idle_SW_3"
+      ],
+      "SE": [
+       "char_mc_idle_SE_0",
+       "char_mc_idle_SE_1",
+       "char_mc_idle_SE_2",
+       "char_mc_idle_SE_3"
+      ],
+      "NE": [
+       "char_mc_idle_NE_0",
+       "char_mc_idle_NE_1",
+       "char_mc_idle_NE_2",
+       "char_mc_idle_NE_3"
+      ],
+      "NW": [
+       "char_mc_idle_NW_0",
+       "char_mc_idle_NW_1",
+       "char_mc_idle_NW_2",
+       "char_mc_idle_NW_3"
+      ]
+     }
+    },
+    "walk": {
+     "fps": 10,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_mc_walk_SW_0",
+       "char_mc_walk_SW_1",
+       "char_mc_walk_SW_2",
+       "char_mc_walk_SW_3",
+       "char_mc_walk_SW_4",
+       "char_mc_walk_SW_5",
+       "char_mc_walk_SW_6",
+       "char_mc_walk_SW_7"
+      ],
+      "SE": [
+       "char_mc_walk_SE_0",
+       "char_mc_walk_SE_1",
+       "char_mc_walk_SE_2",
+       "char_mc_walk_SE_3",
+       "char_mc_walk_SE_4",
+       "char_mc_walk_SE_5",
+       "char_mc_walk_SE_6",
+       "char_mc_walk_SE_7"
+      ],
+      "NE": [
+       "char_mc_walk_NE_0",
+       "char_mc_walk_NE_1",
+       "char_mc_walk_NE_2",
+       "char_mc_walk_NE_3",
+       "char_mc_walk_NE_4",
+       "char_mc_walk_NE_5",
+       "char_mc_walk_NE_6",
+       "char_mc_walk_NE_7"
+      ],
+      "NW": [
+       "char_mc_walk_NW_0",
+       "char_mc_walk_NW_1",
+       "char_mc_walk_NW_2",
+       "char_mc_walk_NW_3",
+       "char_mc_walk_NW_4",
+       "char_mc_walk_NW_5",
+       "char_mc_walk_NW_6",
+       "char_mc_walk_NW_7"
+      ]
+     }
+    },
+    "sit_idle": {
+     "fps": 2,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_mc_sit_idle_SW_0",
+       "char_mc_sit_idle_SW_1"
+      ],
+      "SE": [
+       "char_mc_sit_idle_SE_0",
+       "char_mc_sit_idle_SE_1"
+      ],
+      "NE": [
+       "char_mc_sit_idle_NE_0",
+       "char_mc_sit_idle_NE_1"
+      ],
+      "NW": [
+       "char_mc_sit_idle_NW_0",
+       "char_mc_sit_idle_NW_1"
+      ]
+     }
+    },
+    "sit_type": {
+     "fps": 8,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_mc_sit_type_SW_0",
+       "char_mc_sit_type_SW_1",
+       "char_mc_sit_type_SW_2",
+       "char_mc_sit_type_SW_3"
+      ],
+      "SE": [
+       "char_mc_sit_type_SE_0",
+       "char_mc_sit_type_SE_1",
+       "char_mc_sit_type_SE_2",
+       "char_mc_sit_type_SE_3"
+      ],
+      "NE": [
+       "char_mc_sit_type_NE_0",
+       "char_mc_sit_type_NE_1",
+       "char_mc_sit_type_NE_2",
+       "char_mc_sit_type_NE_3"
+      ],
+      "NW": [
+       "char_mc_sit_type_NW_0",
+       "char_mc_sit_type_NW_1",
+       "char_mc_sit_type_NW_2",
+       "char_mc_sit_type_NW_3"
+      ]
+     }
+    },
+    "sit_phone": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_mc_sit_phone_SW_0",
+       "char_mc_sit_phone_SW_1",
+       "char_mc_sit_phone_SW_2",
+       "char_mc_sit_phone_SW_3"
+      ],
+      "SE": [
+       "char_mc_sit_phone_SE_0",
+       "char_mc_sit_phone_SE_1",
+       "char_mc_sit_phone_SE_2",
+       "char_mc_sit_phone_SE_3"
+      ],
+      "NE": [
+       "char_mc_sit_phone_NE_0",
+       "char_mc_sit_phone_NE_1",
+       "char_mc_sit_phone_NE_2",
+       "char_mc_sit_phone_NE_3"
+      ],
+      "NW": [
+       "char_mc_sit_phone_NW_0",
+       "char_mc_sit_phone_NW_1",
+       "char_mc_sit_phone_NW_2",
+       "char_mc_sit_phone_NW_3"
+      ]
+     }
+    }
+   }
+  },
+  "md": {
+   "atlas": "iso-char-md",
+   "model": "character-male-d",
+   "frameSize": [
+    261,
+    268
+   ],
+   "ax": 100,
+   "ay": 170,
+   "animations": {
+    "idle": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_md_idle_SW_0",
+       "char_md_idle_SW_1",
+       "char_md_idle_SW_2",
+       "char_md_idle_SW_3"
+      ],
+      "SE": [
+       "char_md_idle_SE_0",
+       "char_md_idle_SE_1",
+       "char_md_idle_SE_2",
+       "char_md_idle_SE_3"
+      ],
+      "NE": [
+       "char_md_idle_NE_0",
+       "char_md_idle_NE_1",
+       "char_md_idle_NE_2",
+       "char_md_idle_NE_3"
+      ],
+      "NW": [
+       "char_md_idle_NW_0",
+       "char_md_idle_NW_1",
+       "char_md_idle_NW_2",
+       "char_md_idle_NW_3"
+      ]
+     }
+    },
+    "walk": {
+     "fps": 10,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_md_walk_SW_0",
+       "char_md_walk_SW_1",
+       "char_md_walk_SW_2",
+       "char_md_walk_SW_3",
+       "char_md_walk_SW_4",
+       "char_md_walk_SW_5",
+       "char_md_walk_SW_6",
+       "char_md_walk_SW_7"
+      ],
+      "SE": [
+       "char_md_walk_SE_0",
+       "char_md_walk_SE_1",
+       "char_md_walk_SE_2",
+       "char_md_walk_SE_3",
+       "char_md_walk_SE_4",
+       "char_md_walk_SE_5",
+       "char_md_walk_SE_6",
+       "char_md_walk_SE_7"
+      ],
+      "NE": [
+       "char_md_walk_NE_0",
+       "char_md_walk_NE_1",
+       "char_md_walk_NE_2",
+       "char_md_walk_NE_3",
+       "char_md_walk_NE_4",
+       "char_md_walk_NE_5",
+       "char_md_walk_NE_6",
+       "char_md_walk_NE_7"
+      ],
+      "NW": [
+       "char_md_walk_NW_0",
+       "char_md_walk_NW_1",
+       "char_md_walk_NW_2",
+       "char_md_walk_NW_3",
+       "char_md_walk_NW_4",
+       "char_md_walk_NW_5",
+       "char_md_walk_NW_6",
+       "char_md_walk_NW_7"
+      ]
+     }
+    },
+    "sit_idle": {
+     "fps": 2,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_md_sit_idle_SW_0",
+       "char_md_sit_idle_SW_1"
+      ],
+      "SE": [
+       "char_md_sit_idle_SE_0",
+       "char_md_sit_idle_SE_1"
+      ],
+      "NE": [
+       "char_md_sit_idle_NE_0",
+       "char_md_sit_idle_NE_1"
+      ],
+      "NW": [
+       "char_md_sit_idle_NW_0",
+       "char_md_sit_idle_NW_1"
+      ]
+     }
+    },
+    "sit_type": {
+     "fps": 8,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_md_sit_type_SW_0",
+       "char_md_sit_type_SW_1",
+       "char_md_sit_type_SW_2",
+       "char_md_sit_type_SW_3"
+      ],
+      "SE": [
+       "char_md_sit_type_SE_0",
+       "char_md_sit_type_SE_1",
+       "char_md_sit_type_SE_2",
+       "char_md_sit_type_SE_3"
+      ],
+      "NE": [
+       "char_md_sit_type_NE_0",
+       "char_md_sit_type_NE_1",
+       "char_md_sit_type_NE_2",
+       "char_md_sit_type_NE_3"
+      ],
+      "NW": [
+       "char_md_sit_type_NW_0",
+       "char_md_sit_type_NW_1",
+       "char_md_sit_type_NW_2",
+       "char_md_sit_type_NW_3"
+      ]
+     }
+    },
+    "sit_phone": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_md_sit_phone_SW_0",
+       "char_md_sit_phone_SW_1",
+       "char_md_sit_phone_SW_2",
+       "char_md_sit_phone_SW_3"
+      ],
+      "SE": [
+       "char_md_sit_phone_SE_0",
+       "char_md_sit_phone_SE_1",
+       "char_md_sit_phone_SE_2",
+       "char_md_sit_phone_SE_3"
+      ],
+      "NE": [
+       "char_md_sit_phone_NE_0",
+       "char_md_sit_phone_NE_1",
+       "char_md_sit_phone_NE_2",
+       "char_md_sit_phone_NE_3"
+      ],
+      "NW": [
+       "char_md_sit_phone_NW_0",
+       "char_md_sit_phone_NW_1",
+       "char_md_sit_phone_NW_2",
+       "char_md_sit_phone_NW_3"
+      ]
+     }
+    }
+   }
+  },
+  "me": {
+   "atlas": "iso-char-me",
+   "model": "character-male-e",
+   "frameSize": [
+    261,
+    268
+   ],
+   "ax": 100,
+   "ay": 170,
+   "animations": {
+    "idle": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_me_idle_SW_0",
+       "char_me_idle_SW_1",
+       "char_me_idle_SW_2",
+       "char_me_idle_SW_3"
+      ],
+      "SE": [
+       "char_me_idle_SE_0",
+       "char_me_idle_SE_1",
+       "char_me_idle_SE_2",
+       "char_me_idle_SE_3"
+      ],
+      "NE": [
+       "char_me_idle_NE_0",
+       "char_me_idle_NE_1",
+       "char_me_idle_NE_2",
+       "char_me_idle_NE_3"
+      ],
+      "NW": [
+       "char_me_idle_NW_0",
+       "char_me_idle_NW_1",
+       "char_me_idle_NW_2",
+       "char_me_idle_NW_3"
+      ]
+     }
+    },
+    "walk": {
+     "fps": 10,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_me_walk_SW_0",
+       "char_me_walk_SW_1",
+       "char_me_walk_SW_2",
+       "char_me_walk_SW_3",
+       "char_me_walk_SW_4",
+       "char_me_walk_SW_5",
+       "char_me_walk_SW_6",
+       "char_me_walk_SW_7"
+      ],
+      "SE": [
+       "char_me_walk_SE_0",
+       "char_me_walk_SE_1",
+       "char_me_walk_SE_2",
+       "char_me_walk_SE_3",
+       "char_me_walk_SE_4",
+       "char_me_walk_SE_5",
+       "char_me_walk_SE_6",
+       "char_me_walk_SE_7"
+      ],
+      "NE": [
+       "char_me_walk_NE_0",
+       "char_me_walk_NE_1",
+       "char_me_walk_NE_2",
+       "char_me_walk_NE_3",
+       "char_me_walk_NE_4",
+       "char_me_walk_NE_5",
+       "char_me_walk_NE_6",
+       "char_me_walk_NE_7"
+      ],
+      "NW": [
+       "char_me_walk_NW_0",
+       "char_me_walk_NW_1",
+       "char_me_walk_NW_2",
+       "char_me_walk_NW_3",
+       "char_me_walk_NW_4",
+       "char_me_walk_NW_5",
+       "char_me_walk_NW_6",
+       "char_me_walk_NW_7"
+      ]
+     }
+    },
+    "sit_idle": {
+     "fps": 2,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_me_sit_idle_SW_0",
+       "char_me_sit_idle_SW_1"
+      ],
+      "SE": [
+       "char_me_sit_idle_SE_0",
+       "char_me_sit_idle_SE_1"
+      ],
+      "NE": [
+       "char_me_sit_idle_NE_0",
+       "char_me_sit_idle_NE_1"
+      ],
+      "NW": [
+       "char_me_sit_idle_NW_0",
+       "char_me_sit_idle_NW_1"
+      ]
+     }
+    },
+    "sit_type": {
+     "fps": 8,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_me_sit_type_SW_0",
+       "char_me_sit_type_SW_1",
+       "char_me_sit_type_SW_2",
+       "char_me_sit_type_SW_3"
+      ],
+      "SE": [
+       "char_me_sit_type_SE_0",
+       "char_me_sit_type_SE_1",
+       "char_me_sit_type_SE_2",
+       "char_me_sit_type_SE_3"
+      ],
+      "NE": [
+       "char_me_sit_type_NE_0",
+       "char_me_sit_type_NE_1",
+       "char_me_sit_type_NE_2",
+       "char_me_sit_type_NE_3"
+      ],
+      "NW": [
+       "char_me_sit_type_NW_0",
+       "char_me_sit_type_NW_1",
+       "char_me_sit_type_NW_2",
+       "char_me_sit_type_NW_3"
+      ]
+     }
+    },
+    "sit_phone": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_me_sit_phone_SW_0",
+       "char_me_sit_phone_SW_1",
+       "char_me_sit_phone_SW_2",
+       "char_me_sit_phone_SW_3"
+      ],
+      "SE": [
+       "char_me_sit_phone_SE_0",
+       "char_me_sit_phone_SE_1",
+       "char_me_sit_phone_SE_2",
+       "char_me_sit_phone_SE_3"
+      ],
+      "NE": [
+       "char_me_sit_phone_NE_0",
+       "char_me_sit_phone_NE_1",
+       "char_me_sit_phone_NE_2",
+       "char_me_sit_phone_NE_3"
+      ],
+      "NW": [
+       "char_me_sit_phone_NW_0",
+       "char_me_sit_phone_NW_1",
+       "char_me_sit_phone_NW_2",
+       "char_me_sit_phone_NW_3"
+      ]
+     }
+    }
+   }
+  },
+  "mf": {
+   "atlas": "iso-char-mf",
+   "model": "character-male-f",
+   "frameSize": [
+    261,
+    268
+   ],
+   "ax": 100,
+   "ay": 170,
+   "animations": {
+    "idle": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_mf_idle_SW_0",
+       "char_mf_idle_SW_1",
+       "char_mf_idle_SW_2",
+       "char_mf_idle_SW_3"
+      ],
+      "SE": [
+       "char_mf_idle_SE_0",
+       "char_mf_idle_SE_1",
+       "char_mf_idle_SE_2",
+       "char_mf_idle_SE_3"
+      ],
+      "NE": [
+       "char_mf_idle_NE_0",
+       "char_mf_idle_NE_1",
+       "char_mf_idle_NE_2",
+       "char_mf_idle_NE_3"
+      ],
+      "NW": [
+       "char_mf_idle_NW_0",
+       "char_mf_idle_NW_1",
+       "char_mf_idle_NW_2",
+       "char_mf_idle_NW_3"
+      ]
+     }
+    },
+    "walk": {
+     "fps": 10,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_mf_walk_SW_0",
+       "char_mf_walk_SW_1",
+       "char_mf_walk_SW_2",
+       "char_mf_walk_SW_3",
+       "char_mf_walk_SW_4",
+       "char_mf_walk_SW_5",
+       "char_mf_walk_SW_6",
+       "char_mf_walk_SW_7"
+      ],
+      "SE": [
+       "char_mf_walk_SE_0",
+       "char_mf_walk_SE_1",
+       "char_mf_walk_SE_2",
+       "char_mf_walk_SE_3",
+       "char_mf_walk_SE_4",
+       "char_mf_walk_SE_5",
+       "char_mf_walk_SE_6",
+       "char_mf_walk_SE_7"
+      ],
+      "NE": [
+       "char_mf_walk_NE_0",
+       "char_mf_walk_NE_1",
+       "char_mf_walk_NE_2",
+       "char_mf_walk_NE_3",
+       "char_mf_walk_NE_4",
+       "char_mf_walk_NE_5",
+       "char_mf_walk_NE_6",
+       "char_mf_walk_NE_7"
+      ],
+      "NW": [
+       "char_mf_walk_NW_0",
+       "char_mf_walk_NW_1",
+       "char_mf_walk_NW_2",
+       "char_mf_walk_NW_3",
+       "char_mf_walk_NW_4",
+       "char_mf_walk_NW_5",
+       "char_mf_walk_NW_6",
+       "char_mf_walk_NW_7"
+      ]
+     }
+    },
+    "sit_idle": {
+     "fps": 2,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_mf_sit_idle_SW_0",
+       "char_mf_sit_idle_SW_1"
+      ],
+      "SE": [
+       "char_mf_sit_idle_SE_0",
+       "char_mf_sit_idle_SE_1"
+      ],
+      "NE": [
+       "char_mf_sit_idle_NE_0",
+       "char_mf_sit_idle_NE_1"
+      ],
+      "NW": [
+       "char_mf_sit_idle_NW_0",
+       "char_mf_sit_idle_NW_1"
+      ]
+     }
+    },
+    "sit_type": {
+     "fps": 8,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_mf_sit_type_SW_0",
+       "char_mf_sit_type_SW_1",
+       "char_mf_sit_type_SW_2",
+       "char_mf_sit_type_SW_3"
+      ],
+      "SE": [
+       "char_mf_sit_type_SE_0",
+       "char_mf_sit_type_SE_1",
+       "char_mf_sit_type_SE_2",
+       "char_mf_sit_type_SE_3"
+      ],
+      "NE": [
+       "char_mf_sit_type_NE_0",
+       "char_mf_sit_type_NE_1",
+       "char_mf_sit_type_NE_2",
+       "char_mf_sit_type_NE_3"
+      ],
+      "NW": [
+       "char_mf_sit_type_NW_0",
+       "char_mf_sit_type_NW_1",
+       "char_mf_sit_type_NW_2",
+       "char_mf_sit_type_NW_3"
+      ]
+     }
+    },
+    "sit_phone": {
+     "fps": 4,
+     "loop": true,
+     "frames": {
+      "SW": [
+       "char_mf_sit_phone_SW_0",
+       "char_mf_sit_phone_SW_1",
+       "char_mf_sit_phone_SW_2",
+       "char_mf_sit_phone_SW_3"
+      ],
+      "SE": [
+       "char_mf_sit_phone_SE_0",
+       "char_mf_sit_phone_SE_1",
+       "char_mf_sit_phone_SE_2",
+       "char_mf_sit_phone_SE_3"
+      ],
+      "NE": [
+       "char_mf_sit_phone_NE_0",
+       "char_mf_sit_phone_NE_1",
+       "char_mf_sit_phone_NE_2",
+       "char_mf_sit_phone_NE_3"
+      ],
+      "NW": [
+       "char_mf_sit_phone_NW_0",
+       "char_mf_sit_phone_NW_1",
+       "char_mf_sit_phone_NW_2",
+       "char_mf_sit_phone_NW_3"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "characterNotes": {
+  "placement": "Character frames use the same anchor convention with a 1x1 footprint: the character stands (or sits) at the CENTRE of that tile. To draw a character at fractional tile position (x, y), place it at toScreen(x - 0.5, y - 0.5).",
+  "seated": "sit_* frames are lifted onto the seat of chair_office/chair_meeting. Put the chair sprite and the character on the same seat tile. Draw the chair BEFORE (behind) the character when facing SW/SE, and AFTER (in front of) it when facing NE/NW so the backrest covers the back.",
+  "sit_type": "Procedural: the kit has no typing clip; arms/head bones are nudged from the sit pose (subtle).",
+  "sit_phone": "Procedural: one arm raised to the head with a small phone prop (no phone clip in the kit). Reads best from NE/SE; from SW/NW the raised hand is partly hidden by the head.",
+  "missing": "No standing talk clip was rendered (the kit has emote-yes/emote-no nods that could be added)."
+ }
+}

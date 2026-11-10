@@ -1,0 +1,11 @@
+Runway isometric art (public/assets/iso)
+
+3D source models:
+- Furniture Kit 2.0 by Kenney (www.kenney.nl) - https://kenney.nl/assets/furniture-kit - CC0 1.0 (public domain)
+- Mini Characters 1.0 by Kenney (www.kenney.nl) - https://kenney.nl/assets/mini-characters - CC0 1.0 (public domain)
+  License: https://creativecommons.org/publicdomain/zero/1.0/
+
+Rendered for this game with a fixed 2:1 isometric orthographic camera (three.js, MIT).
+Floor textures, the whiteboard, server rack, printer, water cooler, desk phone, toolbox and the
+sit-typing / sit-phone poses were made for this game (built from simple shapes or by posing the CC0 rigs).
+Credit to Kenney is appreciated but not required.

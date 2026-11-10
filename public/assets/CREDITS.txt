@@ -1,0 +1,3 @@
+Art: "Roguelike Indoor pack" and "RPG Urban Pack" by Kenney (www.kenney.nl), CC0 1.0.
+Office props (monitors, server rack, whiteboard, etc.) are drawn in code for this game.
+Font: Pixelify Sans (SIL Open Font License).

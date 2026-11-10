@@ -1,0 +1,10 @@
+.roadmap-draft { padding: 1rem; border: 1px solid #65748a; border-radius: .5rem; background: #17202e; color: #f2f5fa; }
+.roadmap-draft h2, .roadmap-draft h3 { margin: 0 0 .6rem; }
+.roadmap-draft p, .roadmap-draft li { line-height: 1.5; }
+.roadmap-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .75rem; }
+.roadmap-cards article { display: flex; flex-direction: column; padding: 1rem; border: 1px solid #65748a; border-radius: .4rem; background: #222f42; }
+.roadmap-cards article button { margin-top: auto; }
+.roadmap-draft button, .roadmap-badge { padding: .55rem .8rem; color: #fff; background: #35577c; border: 1px solid #8ea6bf; border-radius: .3rem; cursor: pointer; font: inherit; }
+.roadmap-draft button:disabled, .roadmap-badge:disabled { opacity: .55; cursor: default; }
+.roadmap-draft .roadmap-skip { margin: .8rem 0; padding-left: 0; border: 0; background: transparent; text-decoration: underline; }
+.roadmap-draft button:focus-visible, .roadmap-badge:focus-visible { outline: 3px solid #f4ce75; outline-offset: 3px; }

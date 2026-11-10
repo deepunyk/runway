@@ -1,0 +1,18 @@
+.runway-rival-card {
+  padding: 16px;
+  border: 1px solid #c08c59;
+  border-radius: 10px;
+  background: #211e29;
+  color: #f3e8da;
+  font: inherit;
+}
+.runway-rival-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.runway-rival-heading > span, .runway-rival-facts dt { color: #cdbda9; }
+.runway-rival-facts { display: grid; gap: 6px; margin: 14px 0; }
+.runway-rival-facts > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.runway-rival-facts dd { margin: 0; }
+.runway-rival-plan { border-top: 1px solid #665342; padding-top: 10px; }
+.runway-rival-card p { margin: 6px 0; }
+.runway-rival-countdown { color: #ffd18d; font-weight: 700; }
+.runway-rival-card small { color: #d9c9b4; }
+.runway-rival-ticker { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #d9914b; font-size: 12px; }

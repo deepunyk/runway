@@ -1,0 +1,45 @@
+.eco-board,.eco-identity{padding:16px;background:#fff7e7;color:#29251f;font-family:Arial,sans-serif;font-size:14px;line-height:1.45;min-width:0}
+.eco-board h3,.eco-identity strong{color:inherit}.eco-board h3{margin:0;font-size:18px}.eco-board-heading,.eco-name{display:flex;align-items:center;justify-content:space-between;gap:10px}.eco-name{justify-content:flex-start}.eco-name strong{font-size:18px}.eco-board-heading>span{white-space:nowrap;font-weight:bold}
+/* Dedicated controls avoid the HUD's general .btn overrides. */
+.eco-controls{display:flex;gap:4px;max-width:100%;padding:4px;border:1px solid #d8ceba;border-radius:12px;background:#efe8d9;margin:12px 0}
+.eco-segment{flex:1 0 auto;border:0;border-radius:8px;padding:9px 12px;background:transparent;color:#514936;font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;min-height:40px}
+.eco-segment:hover{background:#e0dded}
+.eco-segment[aria-pressed=true]{background:#3b5bdb;color:#fff;box-shadow:0 1px 3px #243c8b30}
+.eco-segment:focus-visible{outline:2px solid #3b5bdb;outline-offset:2px}
+.eco-rankings{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));overflow:visible}
+.eco-filter{width:max-content}
+.eco-caption{font-size:13px;color:#62594a;margin:10px 0}
+.eco-list{list-style:none;margin:0 0 12px;padding:0}.eco-row{width:100%;display:grid;grid-template-columns:32px 34px minmax(0,1fr) auto;gap:8px;align-items:start;text-align:left;border:0;border-bottom:1px solid #d8ceba;background:transparent;color:inherit;padding:14px 4px;font:inherit;cursor:pointer}.eco-row:hover,.eco-row:focus-visible{background:#eee4ce}.eco-row:focus-visible,.eco-news button:focus-visible{outline:2px solid #3b5bdb;outline-offset:2px}.eco-you{background:#eef1ff;border:2px solid #3b5bdb;border-radius:8px}.eco-you:hover,.eco-you:focus-visible{background:#e3e9ff}.eco-rank{font-size:13px;padding-top:8px}.eco-logo{width:34px;height:34px;display:inline-flex;justify-content:center;align-items:center;border-radius:8px;background:#36584d;color:white;font-weight:bold;font-size:15px;flex-shrink:0}.eco-company,.eco-number{display:flex;flex-direction:column;gap:3px;min-width:0}.eco-company{overflow-wrap:anywhere}.eco-company>span{font-size:13px;color:#62594a}.eco-number{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}.eco-number small,.eco-company small{font-size:12px;color:#62594a}.eco-gap{text-align:center;padding:8px}.eco-detail{border:1px solid #b9ad93;padding:12px;border-radius:6px;margin:12px 0;overflow-wrap:anywhere}.eco-detail dl{margin:12px 0}.eco-detail dl>div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #d8ceba}.eco-detail dd{margin:0;text-align:right}.eco-detail dt{color:#62594a}.eco-detail ul{padding-left:18px}.eco-news{list-style:none;margin:10px 0 0;padding:0}.eco-news li{border-top:1px solid #d8ceba;padding:10px 0}.eco-news small{display:block;color:#62594a}.eco-news button{background:transparent;border:0;color:inherit;text-align:left;font:inherit;padding:4px 0;cursor:pointer}.eco-values{display:flex;flex-wrap:wrap;gap:12px}.eco-values span{display:flex;flex-direction:column}.eco-customers{display:flex;gap:8px;flex-wrap:wrap}.eco-customers>span{border:1px solid #c9bfa9;border-radius:5px;padding:7px;font-size:13px}.eco-customers b{margin-right:5px;color:#36584d}
+
+.eco-board-heading{flex-wrap:wrap}
+.eco-board-heading>span{font-size:13px;white-space:normal;color:#514936}
+.eco-company>strong{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.eco-you-tag{display:inline-block;background:#3b5bdb;color:white;border-radius:5px;padding:1px 6px;font-size:10px;font-weight:700;vertical-align:middle}
+.eco-company .eco-stage{align-self:flex-start;border:1px solid #d8ceba;background:#f4eddc;padding:1px 7px;border-radius:20px;font-size:11px;color:#514936}
+.eco-description{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.eco-primary-metric{display:flex;align-items:baseline;justify-content:flex-end;gap:6px}
+@media(max-width:600px){
+  .eco-board,.eco-identity{padding:12px}
+  .eco-rankings .eco-segment{padding:7px 10px;font-size:12px;min-height:36px}
+  .eco-filter{margin-top:8px}
+  .eco-filter .eco-segment{padding:5px 12px;min-height:34px;font-size:12px}
+  .eco-list{position:relative;isolation:isolate}
+  .eco-player-row{position:sticky;top:0;bottom:0;z-index:1;box-shadow:0 -3px 10px #29251f18;border-radius:8px}
+  .eco-row{grid-template-columns:27px 30px minmax(0,1fr);gap:4px 7px;padding:10px 4px}
+  .eco-logo{width:30px;height:30px;font-size:12px}
+  .eco-rank{padding-top:5px;font-size:12px}
+  .eco-company{gap:2px}
+  .eco-company>span{font-size:12px}
+  .eco-number{grid-column:3;text-align:left;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:3px 10px;font-size:14px}
+  .eco-primary-metric{justify-content:flex-start;gap:5px}
+  .eco-number>small{display:none}
+}
+
+.eco-filter{width:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));overflow:visible}
+.eco-rankings .eco-segment,.eco-filter .eco-segment{min-width:0;min-height:44px;white-space:normal;padding:8px;font-size:13px;line-height:1.3}
+.eco-more{width:100%;min-height:44px;margin-bottom:10px}
+.eco-acquisition{border-top:1px solid #d8ceba;margin-top:14px;padding-top:10px;font-size:13px}
+.eco-acquisition label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.eco-acquisition select{min-width:0;max-width:100%;padding:10px;border:1px solid #b9ad93;border-radius:6px;color:#29251f;background:#fff7e7;font:inherit}
+.eco-acquisition button{min-height:44px}
+.eco-acquisition button:disabled{opacity:.55;cursor:not-allowed}

@@ -1,0 +1,7 @@
+.runway-room-info { padding: 12px; border: 1px solid #64748b; border-radius: 8px; font-size: 14px; }
+.runway-room-info p { margin: 0 0 10px; }
+.runway-room-info ul { list-style: none; padding: 0; margin: 0 0 12px; }
+.runway-room-info li { display: flex; justify-content: space-between; gap: 16px; margin: 6px 0; }
+.runway-room-info strong { white-space: nowrap; }
+.runway-room-info button { padding: 8px 12px; border: 1px solid #94a3b8; border-radius: 6px; background: #26384d; color: #fff; cursor: pointer; }
+.runway-room-info button:disabled { opacity: .5; cursor: default; }

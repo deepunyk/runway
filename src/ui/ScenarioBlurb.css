@@ -1,0 +1,22 @@
+.scenario-blurb { padding: .75rem 1rem; border-left: 3px solid #89b4d9; background: #1d2a3b; color: #edf3fb; border-radius: .25rem; }
+.scenario-blurb p { margin: 0 0 .5rem; line-height: 1.5; }
+.scenario-blurb ul { margin: 0; padding-left: 1.25rem; }
+.scenario-blurb li { margin: .3rem 0; line-height: 1.5; }
+.scenario-blurb h4 { margin: 0 0 .4rem; font-size: 14px; }
+.scenario-blurb { font-size: 14px; }
+
+/* New company: three rows of choices that wrap on a narrow phone. */
+.design-step { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+.design-row { border: 0; padding: 0; margin: 0; min-width: 0; }
+.design-row legend { padding: 0; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.design-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.design-option { border: 2px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); padding: 7px 12px; min-height: 38px; font-size: 14px; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.design-option:hover { border-color: var(--accent); }
+.design-option.active { border-color: var(--accent); background: var(--accent-soft); }
+.design-hint { margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.design-pitch { margin: 0 0 10px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+.design-pitch b { color: var(--accent); }
+@media (max-width: 480px) {
+  .design-option { padding: 7px 10px; font-size: 13px; }
+  .design-head { flex-wrap: wrap; gap: 6px; }
+}
